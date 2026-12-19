@@ -3,12 +3,16 @@ import logo from  "../../assets/images/blue-city-logo.png";
 import { Link } from "react-router";
 import Customimage from "../Images/CustomImage";
 import CustomButton from "../Buttons/CustomButtons";
+import { useNavigate } from "react-router";
 
 export default function Navbar({
     style,
     className,
     ...props
 }) {
+
+    const navigate = useNavigate();
+
     return (
         <header className={className} style={style} {...props}>
             <nav>
@@ -32,8 +36,8 @@ export default function Navbar({
                 </aside>
 
                 <aside className="user-links">
-                    <Link>Login</Link>
-                    <CustomButton>
+                    <Link to="/login/">Login</Link>
+                    <CustomButton onClick={() => navigate("/create-account/")}>
                         Open and account
                     </CustomButton>
                 </aside>
