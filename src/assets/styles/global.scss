@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+
+$white: #fff;
+$black: #000;
+$semi-black: #222;
+
+$primary: #002678;
+$button-color: #022268;
+
+$font: "Space Grotesk", sans-serif;
+
+$gradeint-background: linear-gradient(
+  110deg,
+  #000a2ded 0%,
+  #01123cef 35%,
+  #002678e2 70%,
+  #00399b63 100%
+);
+
+body{
+    margin: 0px;
+    padding: 0px;
+    font-family: $font;
+}
+
+.img {
+    width: 100%;
+
+    img{
+        width: auto;
+        height: 100%;
+        object-fit: cover;
+        min-width: 100%;
+        max-width: 100%;
+    }
+}
+
+.Button{
+    cursor: pointer;
+    font-family: $font;
+
+     &:active{
+            transform: translateY(5px);
+        }
+}
