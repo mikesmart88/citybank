@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { QRCodeSVG } from "qrcode.react";
@@ -13,12 +12,20 @@ export default function Deposit() {
 
   const [step, setStep] = useState(1);
   const [selectedAccount, setSelectedAccount] = useState(null);
+  const [selectedPaymentIndex, setSelectedPaymentIndex] = useState(0);
   const [amount, setAmount] = useState("");
 
   const accounts = useraccount?.accounts || [];
-  const payment = supportData?.paymentWays?.[0];
+  const paymentWays = supportData?.paymentWays || [];
 
+  const payment = paymentWays[selectedPaymentIndex] || null;
   const validAmount = Number(amount) >= 10;
+
+  const handleSwitchWallet = () => {
+    if (paymentWays.length <= 1) return;
+
+    setSelectedPaymentIndex((current) => (current + 1) % paymentWays.length);
+  };
 
   const handleContinue = (e) => {
     e.preventDefault();
@@ -89,8 +96,8 @@ export default function Deposit() {
         <span className="deposit-eyebrow">CITY BANK / ADD FUNDS</span>
         <h1>Crypto deposit</h1>
         <p>
-          Fund your City Bank account using cryptocurrency.
-          Follow the steps below to complete your deposit.
+          Fund your City Bank account using cryptocurrency. Follow the steps
+          below to complete your deposit.
         </p>
       </div>
 
@@ -99,9 +106,7 @@ export default function Deposit() {
           <div className="deposit-step-header">
             <div>
               <span>DEPOSIT PROCESS</span>
-              <h2>
-                {step === 1 ? "Set up your deposit" : "Send your crypto"}
-              </h2>
+              <h2>{step === 1 ? "Set up your deposit" : "Send your crypto"}</h2>
               <p>
                 {step === 1
                   ? "Choose where you want your funds deposited."
@@ -127,8 +132,7 @@ export default function Deposit() {
 
                 <div className="deposit-account-options">
                   {accounts.map((account, index) => {
-                    const selected =
-                      selectedAccount === account;
+                    const selected = selectedAccount === account;
 
                     return (
                       <button
@@ -144,9 +148,7 @@ export default function Deposit() {
                         </span>
 
                         <span className="deposit-account-info">
-                          <strong>
-                            {account.currencyName}
-                          </strong>
+                          <strong>{account.currencyName}</strong>
                           <small>{account.country}</small>
                         </span>
 
@@ -160,8 +162,8 @@ export default function Deposit() {
 
                 {!accounts.length && (
                   <p className="deposit-empty-account">
-                    No accounts are available. Please create an account
-                    before making a deposit.
+                    No accounts are available. Please create an account before
+                    making a deposit.
                   </p>
                 )}
               </div>
@@ -191,9 +193,9 @@ export default function Deposit() {
                 <div>
                   <strong>Before you continue</strong>
                   <p>
-                    Ensure you select the correct destination account.
-                    Your deposit will be credited to the account selected
-                    above after payment verification.
+                    Ensure you select the correct destination account. Your
+                    deposit will be credited to the account selected above after
+                    payment verification.
                   </p>
                 </div>
               </div>
@@ -212,9 +214,7 @@ export default function Deposit() {
               <div className="deposit-payment-summary">
                 <div>
                   <small>DESTINATION ACCOUNT</small>
-                  <strong>
-                    {selectedAccount?.currencyName} account
-                  </strong>
+                  <strong>{selectedAccount?.currencyName} account</strong>
                 </div>
 
                 <div>
@@ -237,6 +237,16 @@ export default function Deposit() {
               ) : (
                 <>
                   <div className="deposit-qr-section">
+                    {paymentWays.length > 1 && (
+                      <button
+                        type="button"
+                        className="deposit-secondary-button"
+                        onClick={handleSwitchWallet}
+                      >
+                        Switch Wallet
+                      </button>
+                    )}
+
                     <div className="deposit-qr-frame">
                       <QRCodeSVG
                         value={payment.walletAddress}
@@ -247,10 +257,18 @@ export default function Deposit() {
                     </div>
 
                     <strong>Scan to deposit</strong>
+
                     <p>
-                      Scan this QR code using your crypto wallet to
-                      access the deposit address.
+                      Scan this QR code using your crypto wallet to access the
+                      deposit address.
                     </p>
+
+                    {paymentWays.length > 1 && (
+                      <small>
+                        Wallet {selectedPaymentIndex + 1} of{" "}
+                        {paymentWays.length}
+                      </small>
+                    )}
                   </div>
 
                   <div className="deposit-wallet-details">
@@ -262,9 +280,7 @@ export default function Deposit() {
 
                       <button
                         type="button"
-                        onClick={() =>
-                          copyValue(payment.coinName, "Coin name")
-                        }
+                        onClick={() => copyValue(payment.coinName, "Coin name")}
                       >
                         <Icon name="LuCopy" />
                       </button>
@@ -295,10 +311,7 @@ export default function Deposit() {
                       <button
                         type="button"
                         onClick={() =>
-                          copyValue(
-                            payment.walletAddress,
-                            "Wallet address"
-                          )
+                          copyValue(payment.walletAddress, "Wallet address")
                         }
                       >
                         <Icon name="LuCopy" />
@@ -310,9 +323,9 @@ export default function Deposit() {
                     <Icon name="LuAlertTriangle" />
                     <p>
                       Only send {payment.coinName} through the{" "}
-                      {payment.tokenNetwork} network. Sending funds
-                      through another network may result in permanent
-                      loss of your cryptocurrency.
+                      {payment.tokenNetwork} network. Sending funds through
+                      another network may result in permanent loss of your
+                      cryptocurrency.
                     </p>
                   </div>
                 </>
@@ -350,8 +363,8 @@ export default function Deposit() {
           <span>SECURE CRYPTO DEPOSITS</span>
           <h3>Deposit with confidence.</h3>
           <p>
-            Always verify the cryptocurrency and network before sending
-            funds to your deposit address.
+            Always verify the cryptocurrency and network before sending funds to
+            your deposit address.
           </p>
 
           <div className="deposit-side-divider" />

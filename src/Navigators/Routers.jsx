@@ -30,6 +30,7 @@ import Referral from "../pages/Logedin/Settings/Referral";
 import PasswordSetting from "../pages/Logedin/Settings/PasswordSetting";
 import AccountLimit from "../pages/Logedin/Settings/AccountLimit";
 import ComingSoon from "../pages/404/Comming";
+import ConvertFundsPage from "../pages/Logedin/widthdraw/ConvertFunds";
 
 export default function Routers() {
     return (
@@ -61,6 +62,7 @@ export default function Routers() {
         <Route path="/account/verification/kyc/" element={<KYCVerification />} />
         <Route path="/dashboard/funds/top_up/" element={<Deposit />} />
         <Route path="/dashboard/funds/send/" element={<SendFunds />} />
+        <Route path="/dashboad/funds/convert/" element={<ConvertFundsPage />} />
         <Route path="/account/create/new/" element={<CreateNewAccount />} />
         <Route path="/settings/pin/change/" element={<PinReset />} />
         <Route path="/account/statement/" element={<AccountStatement />} />

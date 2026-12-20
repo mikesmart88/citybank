@@ -3704,3 +3704,405 @@
     }
   }
 }
+
+
+
+.city-convert-page {
+  min-height: 100vh;
+  padding: 35px 20px 60px;
+  background: #f6f8fb;
+}
+
+.city-convert-container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.city-convert-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: transparent;
+  color: #526174;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 28px;
+}
+
+.city-convert-heading {
+  margin-bottom: 30px;
+
+  .city-convert-eyebrow {
+    color: #0878e8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  h1 {
+    color: #142236;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 800;
+    margin: 9px 0;
+  }
+
+  p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 570px;
+    margin: 0;
+  }
+}
+
+.city-convert-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 22px;
+}
+
+.city-convert-card {
+  background: #fff;
+  border: 1px solid #e8edf3;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(20, 34, 54, 0.035);
+}
+
+.city-convert-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+
+  h2 {
+    color: #17263a;
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 5px;
+  }
+
+  p {
+    color: #8995a5;
+    font-size: 12px;
+    margin: 0;
+  }
+}
+
+.city-convert-heading-icon,
+.city-convert-info-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #eaf4ff;
+  color: #0878e8;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.city-convert-account-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr);
+  align-items: center;
+  gap: 13px;
+}
+
+.city-convert-field {
+  min-width: 0;
+
+  label {
+    display: block;
+    color: #39485b;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  small {
+    display: block;
+    margin-top: 8px;
+    color: #8a97a8;
+    font-size: 11px;
+  }
+}
+
+.city-convert-select-wrap {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid #e0e7ef;
+  border-radius: 9px;
+  color: #0878e8;
+  background: #fff;
+
+  select {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #26364a;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &:focus-within {
+    border-color: #0878e8;
+    box-shadow: 0 0 0 3px rgba(8, 120, 232, 0.08);
+  }
+}
+
+.city-convert-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 10px;
+
+  span {
+    color: #8a97a8;
+    font-size: 11px;
+  }
+
+  strong {
+    color: #26364a;
+    font-size: 12px;
+  }
+}
+
+.city-convert-swap {
+  width: 38px;
+  height: 38px;
+  margin-top: 20px;
+  border: 1px solid #dcecff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #0878e8;
+  background: #f0f7ff;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.city-convert-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 30px 0;
+  color: #0878e8;
+
+  span {
+    height: 1px;
+    flex: 1;
+    background: #edf0f4;
+  }
+}
+
+.city-convert-amount-wrap {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #dfe7f0;
+  border-radius: 10px;
+  overflow: hidden;
+
+  &:focus-within {
+    border-color: #0878e8;
+    box-shadow: 0 0 0 3px rgba(8, 120, 232, 0.08);
+  }
+
+  span {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    background: #f5f8fc;
+    color: #53647a;
+    font-size: 12px;
+    font-weight: 700;
+    border-right: 1px solid #e5ebf2;
+  }
+
+  input {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: 0 15px;
+    border: 0;
+    outline: 0;
+    color: #17263a;
+    font-size: 19px;
+    font-weight: 700;
+    background: transparent;
+  }
+}
+
+.city-convert-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 25px 0;
+  padding: 14px;
+  border-radius: 9px;
+  background: #f3f8ff;
+  color: #0878e8;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  p {
+    margin: 0;
+    color: #63758c;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+}
+
+.city-convert-submit {
+  width: 100%;
+  min-height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 9px;
+  background: #0878e8;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: #0567c9;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.city-convert-spinner {
+  animation: cityConvertSpin 1s linear infinite;
+}
+
+@keyframes cityConvertSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.city-convert-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  margin-bottom: 20px;
+  border-radius: 9px;
+  font-size: 12px;
+
+  svg {
+    flex-shrink: 0;
+    font-size: 17px;
+  }
+
+  &.error {
+    color: #b42318;
+    background: #fff1f0;
+  }
+
+  &.success {
+    color: #16834a;
+    background: #edfbf3;
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+}
+
+.city-convert-empty {
+  margin: 14px 0 0;
+  text-align: center;
+  color: #8995a5;
+  font-size: 12px;
+}
+
+.city-convert-info {
+  padding: 24px;
+  background: #102d50;
+  border-radius: 15px;
+  color: #fff;
+
+  .city-convert-info-icon {
+    background: rgba(255, 255, 255, 0.12);
+    color: #8dc5ff;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 0 0 10px;
+  }
+
+  p {
+    color: #bdcde0;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .city-convert-content {
+    grid-template-columns: 1fr;
+  }
+
+  .city-convert-info {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .city-convert-page {
+    padding: 22px 13px 45px;
+  }
+
+  .city-convert-card {
+    padding: 19px 15px;
+  }
+
+  .city-convert-account-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .city-convert-swap {
+    margin: 0 auto;
+    transform: rotate(90deg);
+  }
+
+  .city-convert-card-heading p {
+    line-height: 1.5;
+  }
+}
+

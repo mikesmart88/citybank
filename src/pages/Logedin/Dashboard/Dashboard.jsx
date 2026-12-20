@@ -46,10 +46,10 @@ export default function Dashboard() {
       to: "/accounts/",
     },
     {
-      icon: "LuReceipt",
-      label: "Pay Bills",
-      description: "Manage your everyday payments.",
-      to: "/payments/",
+      icon: "MdOutlineCurrencyExchange",
+      label: "Convert Funds",
+      description: "Convert funds from one account to the other",
+      to: "/dashboad/funds/convert/",
     },
     {
       icon: "LuCreditCard",

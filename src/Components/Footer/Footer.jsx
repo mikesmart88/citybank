@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 export default function Footer(){
 
     const footerLinks = {
@@ -62,6 +64,7 @@ export default function Footer(){
           {footerLinks.support.map((link) => (
             <a href="#" key={link}>{link}</a>
           ))}
+          <Link to="mailto:support@citymobilebank.com">support@citymobilebank.com</Link>
         </div>
 
       </div>

@@ -8,3 +8,13 @@ export const SendFunds = async formData => {
   });
   return response.data;
 };
+
+
+export const ConvertFunds = async formData => {
+  const response = await api.post("/convert/", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data"
+    }
+  });
+  return response.data
+}

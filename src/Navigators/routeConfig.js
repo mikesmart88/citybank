@@ -38,6 +38,8 @@ export const routeConfig = [{
   path: "/dashboard/funds/send/*",
   title: "Dashboard"
 }, {
+  path: "/dashboad/funds/convert/"
+},{
   path: "/dashboard/funds/top_up/*",
   title: "Dashbaord"
 }, {
