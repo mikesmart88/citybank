@@ -24,7 +24,7 @@ const KYCVerification = () => {
   const [city, setCity] = useState("");
   const [zipCode, setZipCode] = useState("");
   const [poa, setPoa] = useState("");
-  const [poaDoc, setPoaDoc] = useState(null);
+  // const [poaDoc, setPoaDoc] = useState(null);
 
   // Step 2: Place of origin
   const [country, setCountry] = useState(userdata?.country || "");
@@ -39,7 +39,7 @@ const KYCVerification = () => {
 
   const step1Valid = Boolean(
     dob && address.trim() && state.trim() &&
-    city.trim() && zipCode.trim() && poa && poaDoc
+    city.trim() && zipCode.trim()
   );
 
   const step2Valid = Boolean(
@@ -134,8 +134,8 @@ const KYCVerification = () => {
     formData.append("state", state);
     formData.append("city", city);
     formData.append("zipCode", zipCode);
-    formData.append("documentType", poa);
-    formData.append("ProofOfAddressDoc", poaDoc);
+    // formData.append("documentType", poa);
+    // formData.append("ProofOfAddressDoc", poaDoc);
     formData.append("countryOfBirth", country);
     formData.append("cityOfBirth", cob);
     formData.append("nationality", nationality);
@@ -430,7 +430,7 @@ const KYCVerification = () => {
                   />
                 </div>
 
-                <div className="kyc-field full">
+                {/* <div className="kyc-field full">
                   <label>Proof of address type</label>
                   <select
                     value={poa}
@@ -454,7 +454,7 @@ const KYCVerification = () => {
                     file={poaDoc}
                     setter={setPoaDoc}
                   />
-                </div>
+                </div> */}
               </div>
 
               <div className="kyc-form-actions">
